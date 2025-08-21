@@ -14,7 +14,7 @@ export const createOrder = async (orderId, orderAmount, orderCurrency = "INR", c
                 customer_phone: customerPhone
             },
             order_meta: {
-                return_url: `http://localhost:5000/api/auth/pay/${orderId}`,
+                return_url: `${process.env.BACKEND_API_KEY}/api/auth/pay/${orderId}`,
                 payment_methods: "ccc, upi, nb"
             },
             order_expiry_time: formattedExpiryDate
